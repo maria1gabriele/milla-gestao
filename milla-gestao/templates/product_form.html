@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><section class="card"><div class="card-body p-4">
+<h1 class="h2">{% if product %}Editar produto{% else %}Cadastrar produto{% endif %}</h1><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="mb-3"><label class="form-label" for="name">Nome do produto *</label><input class="form-control form-control-lg" id="name" name="name" maxlength="100" required value="{{ product.name if product else '' }}"></div>
+<div class="mb-3"><label class="form-label" for="description">Descrição</label><textarea class="form-control" id="description" name="description" maxlength="500">{{ product.description if product else '' }}</textarea></div>
+<div class="row"><div class="col-md-4 mb-3"><label class="form-label" for="price">Preço (R$) *</label><input class="form-control form-control-lg" id="price" name="price" inputmode="decimal" required value="{{ '%.2f'|format(product.price_cents/100) if product else '' }}"></div>
+<div class="col-md-4 mb-3"><label class="form-label" for="stock">Estoque *</label><input class="form-control form-control-lg" id="stock" name="stock" type="number" min="0" required value="{{ product.stock if product else '0' }}"></div>
+<div class="col-md-4 mb-3"><label class="form-label" for="min_stock">Estoque mínimo</label><input class="form-control form-control-lg" id="min_stock" name="min_stock" type="number" min="0" value="{{ product.min_stock if product else '0' }}"></div></div>
+<button class="btn btn-primary btn-lg">Salvar produto</button> <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('products') }}">Cancelar</a></form>
+</div></section></div></div>{% endblock %}

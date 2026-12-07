@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="h2">Painel da cafeteria</h1><p class="text-secondary">Acesse as tarefas principais e acompanhe o estoque.</p>
+<div class="row g-3 my-2">
+{% for label,value in [('Produtos ativos',totals.products),('Unidades em estoque',totals.stock),('Vendas registradas',totals.sales)] %}
+<div class="col-12 col-md-4"><div class="card metric"><div class="card-body"><div class="text-secondary">{{ label }}</div><div class="display-6">{{ value }}</div></div></div></div>{% endfor %}</div>
+<div class="d-flex flex-wrap gap-2 my-4"><a class="btn btn-primary btn-lg" href="{{ url_for('new_sale') }}">Registrar venda</a><a class="btn btn-outline-primary btn-lg" href="{{ url_for('new_product') }}">Cadastrar produto</a><a class="btn btn-outline-primary btn-lg" href="{{ url_for('products') }}">Consultar estoque</a></div>
+<section class="card"><div class="card-body"><h2 class="h5">Atenção ao estoque</h2>
+{% if low_stock %}<ul>{% for p in low_stock %}<li>{{ p.name }} — {{ p.stock }} unidade(s), mínimo {{ p.min_stock }}.</li>{% endfor %}</ul>{% else %}<p class="mb-0">Nenhum produto no nível mínimo.</p>{% endif %}</div></section>{% endblock %}

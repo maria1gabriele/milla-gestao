@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}<div class="row justify-content-center"><div class="col-lg-9"><section class="card"><div class="card-body p-4">
+<h1 class="h2">Registrar venda</h1><p class="text-secondary">Selecione os produtos e quantidades. O estoque será atualizado após a confirmação.</p>
+{% if products %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div id="lines">
+<div class="row g-2 align-items-end sale-line mb-3"><div class="col-12 col-md-8"><label class="form-label" for="prod0">Produto</label><select class="form-select form-select-lg" id="prod0" name="product_id" required><option value="">Selecione</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} — R$ {{ "%.2f"|format(p.price_cents/100) }} (estoque: {{ p.stock }})</option>{% endfor %}</select></div>
+<div class="col-8 col-md-3"><label class="form-label" for="qty0">Quantidade</label><input class="form-control form-control-lg" id="qty0" name="quantity" type="number" min="1" value="1" required></div><div class="col-4 col-md-1"><button type="button" class="btn btn-outline-danger btn-lg remove" aria-label="Remover item" disabled>×</button></div></div></div>
+<button type="button" class="btn btn-outline-primary mb-3" id="add">Adicionar produto</button><br><button class="btn btn-primary btn-lg">Confirmar venda</button> <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('index') }}">Cancelar</a></form>
+{% else %}<p>Nenhum produto cadastrado. Cadastre um produto antes de vender.</p><a class="btn btn-primary" href="{{ url_for('new_product') }}">Cadastrar produto</a>{% endif %}
+</div></section></div></div>{% endblock %}
+{% block scripts %}<script>
+(()=>{const box=document.getElementById('lines'),add=document.getElementById('add');if(!box||!add)return;let n=1;
+function refresh(){let rows=box.querySelectorAll('.sale-line');rows.forEach(r=>r.querySelector('.remove').disabled=rows.length===1);}
+add.addEventListener('click',()=>{let row=box.querySelector('.sale-line').cloneNode(true),s=row.querySelector('select'),q=row.querySelector('input'),sl=row.querySelector('label[for^="prod"]'),ql=row.querySelector('label[for^="qty"]');s.id='prod'+n;sl.htmlFor=s.id;s.value='';q.id='qty'+n;ql.htmlFor=q.id;q.value='1';n++;row.querySelector('.remove').addEventListener('click',()=>{row.remove();refresh()});box.appendChild(row);refresh();s.focus()});
+box.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{b.closest('.sale-line').remove();refresh()}));refresh();})();
+</script>{% endblock %}
