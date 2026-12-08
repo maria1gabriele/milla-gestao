@@ -135,5 +135,4 @@ def create_app(test_config=None):
 
 app = create_app()
 if __name__ == "__main__":
-    # Servidor de desenvolvimento; não usar debug=True em produção.
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
